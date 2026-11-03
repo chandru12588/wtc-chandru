@@ -40,8 +40,8 @@ const MOBILE_QUICK_FILTERS = [
   { name: "Glamping", icon: Compass, filter: { type: "category", value: "glamping" } },
   { name: "Mountain", icon: Mountain, filter: { type: "category", value: "mountain" } },
   { name: "Backpacking", icon: Backpack, filter: { type: "category", value: "backpacker" } },
-  { name: "Bangalore", icon: Building2, filter: { type: "region", value: "karnataka" } },
-  { name: "Chennai", icon: Building2, filter: { type: "region", value: "tamilnadu" } },
+  { name: "Bangalore", icon: Building2, filter: { type: "region", value: "Bangalore" } },
+  { name: "Chennai", icon: Building2, filter: { type: "region", value: "Chennai" } },
 ];
 
 const LOCATION_QUICK_LINKS = [
@@ -68,6 +68,22 @@ function sortTripsForHome(list = []) {
     const bDate = b?.startDate ? new Date(b.startDate).getTime() : 0;
     return bDate - aDate;
   });
+}
+
+function normalizeRegion(value) {
+  return String(value || "").trim().toLowerCase().replace(/[^a-z]/g, "");
+}
+
+function matchesRegion(trip, selectedRegion) {
+  const target = normalizeRegion(selectedRegion);
+  const aliases = {
+    chennai: ["chennai"],
+    bangalore: ["bangalore", "bengaluru"],
+    bengaluru: ["bangalore", "bengaluru"],
+  };
+  const accepted = aliases[target] || [target];
+  return [trip.city, trip.location]
+    .some((value) => accepted.some((candidate) => normalizeRegion(value).includes(candidate)));
 }
 
 export default function Home() {
@@ -178,9 +194,7 @@ export default function Home() {
     }
 
     if (filter.type === "region") {
-      result = result.filter(
-        (trip) => trip.location?.toLowerCase() === filter.value.toLowerCase()
-      );
+      result = result.filter((trip) => matchesRegion(trip, filter.value));
     }
 
     if (filter.type === "tags") {

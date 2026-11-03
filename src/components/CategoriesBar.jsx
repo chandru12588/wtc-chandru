@@ -31,8 +31,8 @@ const categories = [
   { name: "Beach", icon: Umbrella, filterType: "category", value: "Beach" },
   { name: "Desert", icon: CloudSun, filterType: "category", value: "Desert" },
   { name: "New Year Trip", icon: Timer, filterType: "category", value: "New Year Trip" },
-  { name: "Chennai", icon: Castle, filterType: "region", value: "TAMILNADU" },
-  { name: "Bangalore", icon: Building2, filterType: "region", value: "KARNATAKA" },
+  { name: "Chennai", icon: Castle, filterType: "region", value: "Chennai" },
+  { name: "Bangalore", icon: Building2, filterType: "region", value: "Bangalore" },
   { name: "Family", icon: Users, filterType: "tags", value: "Family" },
   { name: "Friends", icon: UsersRound, filterType: "tags", value: "Friends" },
 ];

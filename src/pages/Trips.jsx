@@ -125,13 +125,14 @@ export default function Trips() {
     }
 
     if (activeFilter?.type === "region") {
+      const target = activeFilter.value.toLowerCase().replace(/[^a-z]/g, "");
+      const accepted = target === "bangalore" || target === "bengaluru"
+        ? ["bangalore", "bengaluru"]
+        : [target];
       list = list.filter((trip) => {
-        const region = String(trip.region || "").toLowerCase();
-        const location = String(trip.location || "").toLowerCase();
-        return (
-          region.includes(activeFilter.value.toLowerCase()) ||
-          location.includes(activeFilter.value.toLowerCase())
-        );
+        const cityAndLocation = [trip.city, trip.location]
+          .map((value) => String(value || "").toLowerCase().replace(/[^a-z]/g, ""));
+        return cityAndLocation.some((value) => accepted.some((city) => value.includes(city)));
       });
     }
 
