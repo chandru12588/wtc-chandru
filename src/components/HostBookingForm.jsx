@@ -1,8 +1,6 @@
 import React, { useState } from "react";
-import axios from "axios";
 import { loadScript } from "../utils/loadScript";
-
-const API = import.meta.env.VITE_API_URL;
+import { api } from "../api.js";
 
 export default function HostBookingForm({ listing }) {
   const user = JSON.parse(localStorage.getItem("wtc_user"));
@@ -51,7 +49,7 @@ export default function HostBookingForm({ listing }) {
     const data = new FormData();
     data.append("file", idProof);
 
-    const res = await axios.post(`${API}/api/host/bookings/upload-id`, data, {
+    const res = await api.post("/api/host/bookings/upload-id", data, {
       headers: { "Content-Type": "multipart/form-data" },
     });
 
@@ -82,10 +80,7 @@ export default function HostBookingForm({ listing }) {
         paymentStatus: paymentMethod === "online" ? "pending" : "unpaid",
       };
 
-      const bookingRes = await axios.post(
-        `${API}/api/host/bookings`,
-        bookingPayload
-      );
+      const bookingRes = await api.post("/api/host/bookings", bookingPayload);
 
       const booking = bookingRes.data.booking;
 
@@ -97,13 +92,9 @@ export default function HostBookingForm({ listing }) {
       }
 
       /* 3️⃣ ONLINE PAYMENT (RAZORPAY) */
-      const orderRes = await axios.post(
-        `${API}/api/host/payments/create-order`,
-        {
-          amount: listing.price,
-          receipt: booking._id,
-        }
-      );
+      const orderRes = await api.post("/api/host/payments/create-order", {
+        bookingId: booking._id,
+      });
 
       const order = orderRes.data;
 
@@ -122,7 +113,7 @@ export default function HostBookingForm({ listing }) {
         },
 
         handler: async function (response) {
-          await axios.post(`${API}/api/host/payments/verify`, {
+          await api.post("/api/host/payments/verify", {
             bookingId: booking._id,
             razorpay_order_id: response.razorpay_order_id,
             razorpay_payment_id: response.razorpay_payment_id,

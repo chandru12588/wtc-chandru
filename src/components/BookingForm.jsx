@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
+import { api } from "../api.js";
 import { inferServiceType } from "../utils/serviceType";
 import { SERVICE_COUNTRIES } from "../constants/countries";
 import { loadScript } from "../utils/loadScript";
@@ -246,9 +247,7 @@ export default function BookingForm({ pkg, containerClassName = "" }) {
     if (profilePhoto) fd.append("profilePhoto", profilePhoto);
     if (vehicleImage) fd.append("vehicleImage", vehicleImage);
 
-    const res = await axios.post(`${API}/api/bookings`, fd, {
-      headers: { "Content-Type": "multipart/form-data" },
-    });
+    const res = await api.post("/api/bookings", fd);
 
     return res.data.booking;
   };
@@ -285,10 +284,8 @@ export default function BookingForm({ pkg, containerClassName = "" }) {
       throw new Error("Razorpay SDK failed to load");
     }
 
-    const amount = pkg.price * Number(form.people || 1);
-
-    const orderRes = await axios.post(`${API}/api/payments/create-order`, {
-      amount,
+    const orderRes = await api.post("/api/payments/create-order", {
+      bookingId: booking._id,
     });
 
     const options = {
@@ -299,7 +296,7 @@ export default function BookingForm({ pkg, containerClassName = "" }) {
       description: "Trip Booking",
       order_id: orderRes.data.id,
       handler: async (response) => {
-        await axios.post(`${API}/api/payments/verify`, {
+        await api.post("/api/payments/verify", {
           bookingId: booking._id,
           razorpay_order_id: response.razorpay_order_id,
           razorpay_payment_id: response.razorpay_payment_id,

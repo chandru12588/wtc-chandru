@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Trippolama</string>
+    <string name="title_activity_main">Trippolama</string>
+    <string name="package_name">com.trippolama.app</string>
+    <string name="custom_url_scheme">com.trippolama.app</string>
+</resources>

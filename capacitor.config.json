@@ -1,0 +1,11 @@
+{
+  "appId": "com.trippolama.app",
+  "appName": "Trippolama",
+  "webDir": "dist",
+  "android": {
+    "backgroundColor": "#ffffff"
+  },
+  "ios": {
+    "contentInset": "automatic"
+  }
+}

@@ -8,9 +8,17 @@
     "sitemap": "node ./scripts/generate-sitemap.mjs",
     "build": "npm run sitemap && vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "mobile:sync": "npm run build && cap sync",
+    "mobile:android": "npm run mobile:sync && cap open android",
+    "mobile:ios": "npm run mobile:sync && cap open ios"
   },
   "dependencies": {
+    "@capacitor/android": "^8.7.1",
+    "@capacitor/app": "^8.1.2",
+    "@capacitor/core": "^8.7.1",
+    "@capacitor/ios": "^8.7.1",
+    "@capacitor/status-bar": "^8.0.4",
     "@tailwindcss/vite": "^4.1.17",
     "axios": "^1.13.6",
     "chart.js": "^4.5.1",
@@ -29,6 +37,7 @@
     "tailwindcss": "^4.1.17"
   },
   "devDependencies": {
+    "@capacitor/cli": "^8.7.1",
     "@eslint/js": "^9.39.1",
     "@types/react": "^19.2.5",
     "@types/react-dom": "^19.2.3",

@@ -139,7 +139,7 @@ export default function BookingPage() {
       }
 
       const orderRes = await api.post("/api/payments/create-order", {
-        amount: trip.price * people,
+        bookingId: booking._id,
       });
 
       const order = orderRes.data;
